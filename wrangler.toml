@@ -1,0 +1,16 @@
+name = "thatako-web"
+main = "workers/web.js"
+compatibility_date = "2026-12-28"
+compatibility_flags = ["nodejs_compat", "assets_navigation_has_no_effect"]
+workers_dev = false
+preview_urls = false
+routes = [
+  { pattern = "thatako.net/*", zone_name = "thatako.net" }
+]
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+html_handling = "none"
+not_found_handling = "404-page"
+run_worker_first = ["/api/*"]

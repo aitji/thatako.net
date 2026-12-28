@@ -15,5 +15,5 @@ export default function handler(req, res) {
         state
     })
 
-    res.redirect(`https://github.com/login/oauth/authorize?${params}`)
+    return res.redirect(`https://github.com/login/oauth/authorize?${params}`)
 }

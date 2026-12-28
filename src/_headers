@@ -1,0 +1,14 @@
+/img/*
+  Cache-Control: public, max-age=2592000, immutable
+  Access-Control-Allow-Origin: https://go.thatako.net
+/zStyles/webfonts/*
+  Cache-Control: public, max-age=2592000, immutable
+  Access-Control-Allow-Origin: https://go.thatako.net
+/docs/*
+  Cache-Control: public, max-age=2592000, immutable
+/routes.json
+  Cache-Control: public, max-age=2592000, immutable
+/zStyles/theme.css
+  Cache-Control: public, max-age=2592000, immutable
+/theme.js
+  Cache-Control: public, max-age=2592000, immutable

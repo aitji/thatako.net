@@ -1,6 +1,7 @@
 # big folders
 /public
 /node_modules
+/.wrangler
 
 # secrets and config files
 .env

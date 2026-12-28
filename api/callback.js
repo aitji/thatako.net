@@ -84,5 +84,7 @@ export default async function handler(req, res) {
     }))
 
     res.setHeader('Content-Type', 'text/html')
-    res.send(`<!doctype html><meta charset="utf-8"><script>location.href=${JSON.stringify(returnUrl)}+'?authed=1&auth='+${JSON.stringify(payload)}</script>`)
+    if (/^\/[\/\\]|[\x00-\x1f]/.test(returnUrl)) returnUrl = '/'
+    const target = JSON.stringify(returnUrl).replaceAll('<', '\\u003c')
+    return res.send(`<!doctype html><meta charset="utf-8"><script>location.href=${target}+'?authed=1&auth='+${JSON.stringify(payload)}</script>`)
 }
