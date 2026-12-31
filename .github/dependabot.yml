@@ -8,5 +8,6 @@ updates:
   - package-ecosystem: "npm" # See documentation for possible values
     directory: "/" # Location of package manifests
     target-branch: "dev"
+    open-pull-requests-limit: 0 # Site retired. Keep security updates enabled.
     schedule:
       interval: "weekly"
