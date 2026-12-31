@@ -1,4 +1,5 @@
-import { handleFile, filePage, purge, sweepExpired } from './files.js'
+import { handleFile, filePage, purge } from './files.js'
+import { retirementResponse } from './retirement.js'
 
 const mem = new Map()
 const recentlyEdited = new Set()
@@ -221,13 +222,12 @@ async function api(req, env, path, ctx) {
 
 export default {
 	async fetch(req, env, ctx) {
-		if (req.method === 'OPTIONS') return preflight()
-
-		sweep()
-
 		const url = new URL(req.url)
 		let slug = url.pathname.slice(1)
 		slug = norm(slug)
+		const closed = retirementResponse(req.method, slug)
+		if (closed) return closed
+		sweep()
 
 		if (slug.startsWith('api/')) return api(req, env, slug, ctx)
 		if (!slug) return r('https://thatako.net/short', true)
@@ -271,9 +271,5 @@ export default {
 		})
 
 		return r(data.to, !wasEdited)
-	},
-
-	async scheduled(_event, env, ctx) {
-		ctx.waitUntil(sweepExpired(env).then(n => console.log(`[cron] removed ${n} expired file(s)`)))
 	}
 }

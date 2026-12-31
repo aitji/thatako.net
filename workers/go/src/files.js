@@ -510,7 +510,8 @@ export async function filePage(env, data, slug) {
 	if (!drive && (!m.exp || m.files.some(f => !f?.name))) m = await repair(env, slug, data, m)
 	if (!m || (!drive && m.exp < Date.now())) return gone()
 	const json = JSON.stringify({ id: data.fid, ...m, drive, kinds: KIND_EXTS }).replace(/</g, '\\u003c')
-	return new Response(shell(`<div class="card" id="app"></div>
+	return new Response(shell(`<p role="status">บริการจะปิดถาวร กรุณาดาวน์โหลดไฟล์ก่อนวันหมดอายุและภายในวันที่ 7 มกราคม 2570 ตามเวลาประเทศไทย</p>
+<div class="card" id="app"></div>
 <div class="ft"><span>ไฟล์ถูกแชร์โดยผู้ใช้ ไม่ได้ตรวจสอบโดยทางโรงเรียน</span><a href="mailto:aitji@duck.com?subject=report%20go.thatako.net">รายงานไฟล์ไม่เหมาะสม</a></div>
 <script type="application/json" id="m">${json}</script><script>${CLIENT}</script>`, drive ? PRECONNECT : '', fileMeta(m, drive, slug)), { headers: PAGE_HEADERS })
 }
