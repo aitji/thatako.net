@@ -24,9 +24,19 @@ links to download unexpired files by 7 January 2027, Bangkok time.</p>
 
 export default {
     fetch(request) {
-        const api = new URL(request.url).pathname.startsWith('/api/')
-        if (api || !['GET', 'HEAD'].includes(request.method)) {
+        const { pathname, search } = new URL(request.url)
+        if (!['GET', 'HEAD'].includes(request.method) || /^\/api(?:\/|$)/i.test(pathname)) {
             return Response.json({ error: 'Service discontinued' }, { status: 410 })
+        }
+        if (pathname === '/' || pathname === '/index.html') {
+            return Response.redirect('https://aitji.xyz/', 301)
+        }
+        const service = /^\/(council|songs)(\/.*)?$/i.exec(pathname)
+        if (service) {
+            const path = service[2] || '/'
+            if (/^\/(?:api|elections)(?:\/|$)/i.test(path)) return new Response('Gone', { status: 410 })
+            const origin = service[1].toLowerCase() === 'council' ? 'https://council.tp.aitji.xyz' : 'https://songs.tp.aitji.xyz'
+            return Response.redirect(origin + path + search, 301)
         }
         return new Response(request.method === 'HEAD' ? null : notice, {
             status: 410,

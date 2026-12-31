@@ -4,8 +4,28 @@ import site from './retired.js'
 import dns from './dns/src/retired.js'
 import { retirementResponse } from './go/src/retirement.js'
 
-test('the website and DNS API never invoke OAuth, GitHub or assets', async () => {
-    for (const path of ['/', '/subdomain/register', '/api/auth', '/api/callback', '/dns']) {
+test('homepage and service bookmarks only redirect page reads to fixed destinations', async () => {
+    for (const [path, target] of [
+        ['/', 'https://aitji.xyz/'],
+        ['/index.html?from=old', 'https://aitji.xyz/'],
+        ['/council', 'https://council.tp.aitji.xyz/'],
+        ['/council/area/?view=today', 'https://council.tp.aitji.xyz/area/?view=today'],
+        ['/songs/', 'https://songs.tp.aitji.xyz/'],
+        ['/songs/pr?tab=a', 'https://songs.tp.aitji.xyz/pr?tab=a']
+    ]) {
+        for (const method of ['GET', 'HEAD', 'POST', 'OPTIONS', 'DELETE']) {
+            const request = new Request('https://thatako.net' + path, { method })
+            const response = await site.fetch(request)
+            const read = method === 'GET' || method === 'HEAD'
+            assert.equal(response.status, read ? 301 : 410)
+            assert.equal(response.headers.get('Location'), read ? target : null)
+            assert.equal((await dns.fetch(request)).status, 410)
+        }
+    }
+})
+
+test('retired pages, API and DNS stay closed', async () => {
+    for (const path of ['/short', '/subdomain', '/subdomain/register', '/api/auth', '/api/callback', '/dns', '/songs/api/events', '/council/api/auth', '/council/elections/', '/other']) {
         for (const method of ['GET', 'HEAD', 'POST', 'DELETE']) {
             const request = new Request('https://thatako.net' + path, { method })
             assert.equal((await site.fetch(request)).status, 410)
