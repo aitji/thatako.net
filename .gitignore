@@ -14,3 +14,4 @@ key.pem
 cert.pem
 localhost+2-key.pem
 localhost+2.pem
+/docs/*.md
