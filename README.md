@@ -1,4 +1,14 @@
-# ศูนย์รวมข้อมูล [thatako.net](https://thatako.net)
+# thatako.net — ยุติบริการถาวร
+
+ปิดรับการจดโดเมนย่อย การสร้างลิงก์สั้น และการอัปโหลดไฟล์ใหม่
+โปรดดาวน์โหลดไฟล์ที่ยังไม่หมดอายุจากลิงก์เดิมภายในวันที่ 7 มกราคม 2570 ตามเวลาประเทศไทย
+บริการเดิมจะปิดถาวรในวันที่ 8 มกราคม 2570 ไม่มีการย้ายโดเมนย่อย ลิงก์ หรือไฟล์เดิม
+
+Discontinued effective 8 January 2027, Bangkok time. Retrieve unexpired files
+through their original links by 7 January. Only [student council](https://council.tp.aitji.xyz/)
+and [morning songs](https://songs.tp.aitji.xyz/) continue at their new addresses.
+
+## เอกสารเดิม / Archived service documentation
 
 > [!NOTE]
 > โครงสร้างพื้นฐานสำหรับโรงเรียนท่าตะโกพิทยาคม - ตัวย่อ URL, รหัส QR-CODE, โดเมนย่อย, API สาธารณะ และอื่น ๆ อีกมากมายที่จะตามมา สำหรับนักเรียนและคุณครู
